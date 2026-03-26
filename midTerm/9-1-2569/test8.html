@@ -1,0 +1,26 @@
+<script>
+    let scores = [
+        [45, 60, 70],
+        [80, 55],
+        [90, 40, 65],
+        [72]
+    ];
+    let max = scores[0][0];
+    let min = max;
+    for (let row = 0; row < scores.length; row++) {
+    document.write("แถวที่ " + (row + 1) + " : " + scores[row] + "<br>");
+        for (let j = 0; j < scores[row].length; j++) {
+            if (scores[row][j] > max) {
+                max = scores[row][j]
+            }
+            if (scores[row][j] < min) {
+                min = scores[row][j]
+            }
+            
+        }
+    
+
+    }
+    document.write("<br>คะแนนสูงสุด = " + max);
+    document.write("<br>คะแนนน้อยสุด = " + min);
+</script>

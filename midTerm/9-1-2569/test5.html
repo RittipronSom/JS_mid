@@ -1,0 +1,27 @@
+<script>
+let nums = [
+  [1, 2, 3,5,6],
+  [4, 5],
+  [6, 7, 8, 9]
+];
+
+let totalSum = 0;   // ผลรวมทั้งหมด
+
+for (let row = 0; row < nums.length; row++) {     
+    let rowSum = 0; // ผลรวมของแถวนี้
+
+    document.write("แถวที่ " + row + " : ");
+
+    for (let col = 0; col < nums[row].length; col++) {
+        let value = nums[row][col];
+
+        document.write(value + " ");
+        rowSum += value;     // รวมของแถว
+        totalSum += value;  // รวมทั้งหมด
+    }
+
+    document.write(" | ผลรวมแถวนี้ = " + rowSum + "<br>");
+}
+
+document.write("<br><b>ผลรวมทั้งหมด = " + totalSum + "</b>");
+</script>

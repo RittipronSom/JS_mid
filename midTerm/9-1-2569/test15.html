@@ -1,0 +1,24 @@
+<script>
+    let scores = [
+    ["เอ", 40, 50],
+    ["บี", 80, 10],
+    ["ซี", 60, 30],
+    ["ดี", 90, 5],
+    ["อี", 70, 20]
+];
+let max = scores[0][1] + scores[0][2] ;
+for (let i = 0; i < scores.length; i++) {
+    let name = scores[i][0];
+    let scoreMid = scores[i][1]; 
+    let scoreFinal = scores[i][2]; 
+    let total = scoreMid + scoreFinal;
+    
+    document.write(`ชื่อ : ${name} คะแนนรวม : ${total} <br>`);
+    if (total > max) {
+        max = total;
+    }
+    
+}
+ document.write(`คะแนนที่มากที่สุด ${max}<br>`);
+
+</script>

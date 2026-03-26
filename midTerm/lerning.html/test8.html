@@ -1,0 +1,113 @@
+<button onclick="calculate()">คำนวนคะแนน</button>
+<button onclick="avg()">คำนวนค่าเฉลี่ย</button>
+<div id="output"></div>
+
+<script>
+let students = [
+    ["ก้อง",30,40], //70 ผ่าน
+    ["มุก",20,25],  //45 ตก
+    ["บอย",50,40],  //90 ผ่าน
+    ["แป้ง",45,50], //95 ผ่าน
+    ["นัท",60,35]   //95 ผ่าน
+];
+
+// =========================
+// ตารางสอบผ่าน / สอบตก
+// =========================
+function calculate() {
+
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อ</th><th>คะแนนรวม</th><th>สถานะ</th></tr>";
+
+    let countPass = 0;
+    let countFail = 0;
+
+    for (let i = 0; i < students.length; i++) {
+
+        let name = students[i][0];
+        let totalScore = students[i][1] + students[i][2];
+        let status = "";
+
+        if (totalScore >= 50) {
+            status = "ผ่าน";
+            countPass++;
+        } else {
+            status = "ตก";
+            countFail++;
+        }
+
+        html += `
+            <tr>
+                <td>${name}</td>
+                <td>${totalScore}</td>
+                <td>${status}</td>
+            </tr>
+        `;
+    }
+
+    html += "</table>";
+    html += `<br>สอบผ่าน ${countPass} คน | สอบตก ${countFail} คน`;
+
+    document.getElementById("output").innerHTML = html;
+}
+
+// =========================
+// ตารางคะแนน + ค่าเฉลี่ย
+// =========================
+function avg() {
+
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อ</th><th>คะแนนรวม</th><th>ระดับ</th><th>หมายเหตุ</th></tr>";
+
+    let sumTotal = 0;
+
+    for (let i = 0; i < students.length; i++) {
+
+        let name = students[i][0];
+        let mid = students[i][1];
+        let final = students[i][2];
+        let totalScore = mid + final;
+
+        let level = "";
+        let note = "";
+
+        if (totalScore >= 80) {
+            level = "ดีมาก";
+        } else if (totalScore >= 60) {
+            level = "พอใช้";
+        } else {
+            level = "ควรปรับปรุง";
+        }
+
+        if (mid > 50 || final > 50) {
+            note = "ข้อมูลคะแนนไม่ถูกต้อง";
+        }
+
+        html += `
+            <tr>
+                <td>${name}</td>
+                <td>${totalScore}</td>
+                <td>${level}</td>
+                <td>${note}</td>
+            </tr>
+        `;
+
+        sumTotal += totalScore;
+    }
+
+    let average = sumTotal / students.length;
+
+    html += `
+        <tr>
+            <td colspan="4">
+                คะแนนรวมทั้งหมด: ${sumTotal} |
+                คะแนนเฉลี่ย: ${average}
+            </td>
+        </tr>
+    `;
+
+    html += "</table>";
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>

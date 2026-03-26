@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบข่าว</title>
+</head>
+<body>
+
+<h3>ระบบข่าวประเทศไทย</h3>
+
+<input type="text" id="keyword" placeholder="พิมพ์คำค้น">
+<button onclick="searchNews()">ค้นหา</button>
+<button onclick="showAll()">แสดงข่าวทั้งหมด</button>
+
+<div id="output"></div>
+
+<script>
+/* =========================
+   1) ข้อมูลข่าว (array of object)
+========================= */
+let news = [
+    { title: "รัฐบาลเตรียมมาตรการปีใหม่", category: "การเมือง", month: "ธันวาคม" },
+    { title: "อากาศหนาวหลายพื้นที่", category: "สภาพอากาศ", month: "ธันวาคม" },
+    { title: "นักท่องเที่ยวแห่เที่ยวเหนือ", category: "ท่องเที่ยว", month: "ธันวาคม" },
+    { title: "ราคาน้ำมันปรับลด", category: "เศรษฐกิจ", month: "พฤศจิกายน" }
+];
+
+/* =========================
+   2) แสดงข่าวทั้งหมด
+========================= */
+function showAll() {
+    let html = "";
+
+    // สร้างหัวตาราง
+    html += "<table border='1'>";
+    html += "<tr><th>ลำดับ</th><th>หัวข้อข่าว</th><th>ประเภท</th><th>เดือน</th></tr>";
+
+    // วนข่าวทุกข่าว
+    for (let i = 0; i < news.length; i++) {
+        html += "<tr>";
+        html += "<td>" + (i + 1) + "</td>";
+        html += "<td>" + news[i].title + "</td>";
+        html += "<td>" + news[i].category + "</td>";
+        html += "<td>" + news[i].month + "</td>";
+        html += "</tr>";
+    }
+
+    html += "</table>";
+    html += "<br>ข่าวทั้งหมด " + news.length + " ข่าว";
+
+    document.getElementById("output").innerHTML = html;
+}
+
+/* =========================
+   3) ค้นหาข่าว
+========================= */
+function searchNews() {
+    let keyword = document.getElementById("keyword").value;
+    let html = "";
+    let count = 0;
+
+    html += "<table border='1'>";
+    html += "<tr><th>ลำดับ</th><th>หัวข้อข่าว</th><th>ประเภท</th><th>เดือน</th></tr>";
+
+    // วนเช็คข่าวทีละข่าว
+    for (let i = 0; i < news.length; i++) {
+
+        // ถ้าหัวข้อข่าวมีคำที่ค้นหา
+        if (news[i].title.includes(keyword)) {
+            count++;
+
+            html += "<tr>";
+            html += "<td>" + count + "</td>";
+            html += "<td>" + news[i].title + "</td>";
+            html += "<td>" + news[i].category + "</td>";
+            html += "<td>" + news[i].month + "</td>";
+            html += "</tr>";
+        }
+    }
+
+    html += "</table>";
+    html += "<br>พบข่าวทั้งหมด " + count + " ข่าว";
+
+    document.getElementById("output").innerHTML = html;
+}
+
+// แสดงข่าวทั้งหมดทันทีเมื่อเปิดหน้า
+showAll();
+</script>
+
+</body>
+</html>

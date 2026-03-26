@@ -1,0 +1,20 @@
+<script>
+    let products = [
+        [500,350],
+        [1200,900],
+        [250,300],
+        [800,650],
+        [1500,1100]
+    ]
+    let totalPrice = 0;
+    for (let i = 0; i < products.length; i++) {
+    
+        let sell = products[i][0];
+        let cost = products[i][1];
+        let profit = sell - cost;
+
+        totalPrice += profit;
+          document.write(`สินค้า ${i + 1}: ราคาขาย ${sell} | ต้นทุน ${cost} | กำไร ${profit}<br>`);
+          document.write(`<br>กำไรรวมทั้งหมด: ${totalPrice} บาท`);
+    }       
+</script>

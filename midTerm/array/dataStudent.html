@@ -1,0 +1,57 @@
+<script>
+document.write("<h1>ระบบจัดการเกรดนักเรียน</h1>");
+
+let dataStudent = [];
+let count = parseInt(prompt("ระบุจำนวนนักเรียนทั้งหมด"));
+
+let sumTotal = 0;
+let passCount = 0;
+
+let html = "<table border='1'>";
+html += "<tr><th>ชื่อนักเรียน</th><th>คะแนนเก็บ</th><th>คะแนนสอบ</th><th>รวม</th><th>เกรด</th></tr>";
+
+for (let i = 0; i < count; i++) {
+
+    let name = prompt("กรอกชื่อคนที่ " + (i + 1));
+    let score = parseInt(prompt("คะแนนเก็บของ " + name));
+    let test = parseInt(prompt("คะแนนสอบของ " + name));
+
+    let total = score + test;
+    sumTotal += total;
+
+    let grade = "F";
+    if (total >= 80) grade = "A";
+    else if (total >= 70) grade = "B";
+    else if (total >= 60) grade = "C";
+    else if (total >= 50) grade = "D";
+    if (total >= 50) passCount++;
+
+    
+
+    dataStudent.push({
+        name: name,
+        score: score,
+        test: test,
+        total: total,
+        grade: grade
+    });
+
+    html += `<tr>
+        <td>${name}</td>
+        <td>${score}</td>
+        <td>${test}</td>
+        <td>${total}</td>
+        <td>${grade}</td>
+    </tr>`;
+    
+    
+}
+
+html += "</table>";
+
+let resultAvg = sumTotal/count;
+
+html += `คะแนนเฉลี่ยของห้อง : ${resultAvg}<br>`
+html += `จำนวนนักเรียนที่สอบผ่าน(Dขึ้นไป) ${passCount} : ${count}`
+document.write(html);
+</script>

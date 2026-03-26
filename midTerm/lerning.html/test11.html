@@ -1,0 +1,95 @@
+<input type="text" id="name" placeholder="กรอกชื่อ">
+<input type="number" id="age" placeholder="กรอกอายุ">
+<input type="number" id="score" placeholder="กรอกคะแนน">
+<button onclick="additem()">เพิ่มผู้สมัคร</button>
+
+<div id="output"></div>
+
+<script>
+let Applicant = [];
+
+function additem() {
+    let n = document.getElementById("name").value;
+    let a = document.getElementById("age").value;
+    let s = document.getElementById("score").value;
+
+    let item = {
+        name: n,
+        age: parseInt(a),
+        score: parseInt(s)
+    };
+
+    Applicant.push(item);
+    addApplicant();
+}
+
+function addApplicant() {
+
+    let html = "<table border='1'>";
+    html += `
+        <tr>
+            <th>ชื่อ</th>
+            <th>อายุ</th>
+            <th>คะแนน</th>
+            <th>สถานะ</th>
+            <th>เหตุผล</th>
+        </tr>
+    `;
+
+    let passCount = 0;
+    let failCount = 0;
+
+    for (let i = 0; i < Applicant.length; i++) {
+
+        let name = Applicant[i].name;
+        let age = Applicant[i].age;
+        let score = Applicant[i].score;
+
+        let status = "";
+        let reason = "";
+
+        // เช็กผ่าน / ไม่ผ่าน
+        if (age >= 18 && age <= 30 && score >= 70) {
+            status = "ผ่าน";
+            reason = "-";
+            passCount++;
+        } else {
+            status = "ไม่ผ่าน";
+            failCount++;
+        }
+
+        // เหตุผล (เฉพาะตอนไม่ผ่าน)
+        if ((age < 18 || age > 30) && score < 70) {
+            reason = "อายุไม่อยู่ในช่วง 18-30 และ คะแนนไม่ถึง 70";
+        } else if (age < 18) {
+            reason = "อายุไม่ถึง 18";
+        } else if (age > 30) {
+            reason = "อายุเกิน 30";
+        } else if (score < 70) {
+            reason = "คะแนนไม่ถึง 70";
+        }
+
+        html += `
+            <tr>
+                <td>${name}</td>
+                <td>${age}</td>
+                <td>${score}</td>
+                <td>${status}</td>
+                <td>${reason}</td>
+            </tr>
+        `;
+    }
+
+    html += `
+        <tr>
+            <td colspan="5">
+                ผ่าน ${passCount} คน | ไม่ผ่าน ${failCount} คน
+            </td>
+        </tr>
+    `;
+
+    html += "</table>";
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>

@@ -1,0 +1,18 @@
+<script>
+    document.write("<h1>Pattern1</h1>");
+    function pattern1(n) {
+        
+        n = parseInt(prompt("จำนวนแถว"));
+        document.write(`<p>จำนวนแถว : ${n} <p>`);
+        for (let i = 1; i <= n; i++) {
+            let number = "";
+        for (let j = 1; j <= i; j++) {
+            number += i;
+        }
+            document.write(number + "<br>" );
+}
+
+        
+    }
+    pattern1();
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="oldName" placeholder="ชื่อเก่า">
+    <input type="text" id="newName" placeholder="ชื่อใหม่">
+    <button onclick="save()">บันทึก </button>
+    <script>
+        let name = [
+            {id: 1 , name: "somchai"},
+            {id: 2 , name: "somkak"}
+    ]
+    
+    
+    for (let i = 0; i < name.length; i++) {
+        document.write("<br>"+name[i].name);
+    }
+    function save() {
+        let oldName1 = document.getElementById("oldName").value;
+        let newName1 = document.getElementById("newName").value;
+        for (let j = 0; j < name.length; j++) {
+        if (oldName1 === name[j].name) {
+            name[j].name = newName1;
+            document.write("ชื่อใหม่ : "+ name[j].name );
+        }
+    }
+}
+    </script>
+    
+</body>
+</html>

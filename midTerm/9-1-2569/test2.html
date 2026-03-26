@@ -1,0 +1,21 @@
+<script>
+    let students = [
+        ["เอ",45],
+        ["บี",80],
+        ["ซี",60],
+        ["ดี",30],
+    ];
+    for (let i = 0; i < students.length; i++) {
+        let name = students[i][0];
+        let score = students[i][1]; 
+        let status = "";
+        if (score >= 50) {
+            status = "ผ่าน";
+        }else{
+            status = "ไม่ผ่าน";
+        }
+        
+        document.write(`ชื่อ: ${name} | คะแนน : ${score} | สถานะ : ${status} <br>`);
+    }
+
+</script>

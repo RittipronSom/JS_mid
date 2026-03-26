@@ -1,0 +1,5 @@
+node_modules/
+xampp/
+*.zip
+*.exe
+.DS_Store

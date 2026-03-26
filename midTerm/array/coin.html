@@ -1,0 +1,22 @@
+<script>
+    let coin = [
+        [10,5,10,1],
+        [5,5,2,1,1],
+        [10,10,10,5],
+        [1,10]
+    ]
+    let count10 = 0;
+    for (let i = 0; i < coin.length; i++) {
+        document.write(`<p>ตู้ที่ ${i+1} [${coin[i]}] </p>`)
+        
+        for (let j = 0; j < coin[i].length ; j++) {
+            if (coin[i][j] == 10) {
+                count10++;
+            }
+        }
+    }
+
+    document.write(`<p> พบเหรียญ 10 ทั้งหมด : ${count10}</p>`);
+    document.write(`<p> พบเหรียญ 10 ทั้งหมด : ${count10*10} </p>`);
+    
+</script>

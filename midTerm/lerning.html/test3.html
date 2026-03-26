@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>บันทึกรายรับ-รายจ่าย</h3>
+        <input type="text" id="desc" placeholder="รายการ">
+        <input type="number" id="amount" placeholder="จำนวนเงิน">
+        <select id="type">
+        <option value="income">รายรับ</option>
+        <option value="expense">รายจ่าย</option>
+        </select>
+        <button onclick="addItem()">บันทึก</button>
+
+        <div id="output"></div>
+
+        <script>
+            let data = [];
+
+            function addItem(){
+                let a = document.getElementById("desc").value;
+                let b = document.getElementById("amount").value;
+                let t = document.getElementById("type").value;
+
+                let item = {
+                    description:a,
+                    amout:parseFloat(b),
+                    typ:t,
+                    date : new Date().toLocaleDateString()
+                };
+                data.push(item)
+
+                showData();
+            }
+            function showData() {
+                let totalBalance = 0
+
+                let html = "<table border = '1'>";
+                    html += "<tr><th>วันที่</th><th>รายการ</th><th>ประเภท</th><th>จำนวนเงิน</th></tr>";
+                    for (let i = 0; i < data.length; i++) {
+                        let sign = (data[i].typ === "income") ? "+" : "-";
+                        html += "<tr>";
+                            html += "<td>"+ data[i].date +"</td>";
+                            html += "<td>" + data[i].description + "</td>";
+                            html += "<td>" + data[i].typ + "</td>";
+                            html += "<td>" + sign + data[i].amout + "</td>";
+                         
+                            html += "</tr>";
+                            
+                            if (data[i].typ === "income" ) {
+                                totalBalance += data[i].amout;
+                            }else
+                            totalBalance -= data[i].amout;
+                    }
+                    html += "</table>";
+                    html += "<h3>ยอดคงเหลือสุทธิ: " + totalBalance + " บาท</h3>";
+                    document.getElementById("output").innerHTML = html;
+            }
+        </script>
+
+    
+</body>
+</html>

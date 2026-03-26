@@ -1,0 +1,22 @@
+<script>
+function calculateWaterBill() {
+
+    let unit = parseInt(prompt("ป้อนปริมาณการใช้น้ำ (ลูกบาศก์เมตร)"));
+    let bill;
+    document.write("<h3>คำนวนค่าน้ำประปา(ตามหน่วย)</h3>");
+    document.write(`ปริมาณการใช้น้ำ : ${unit} หน่วย`);
+    if (unit > 20) {
+        bill = (10 * 10) + (10 * 15) + ((unit - 20) * 20);
+    }
+    else if (unit > 10) {
+        bill = (10 * 10) + ((unit - 10) * 15);
+    }
+    else {
+        bill = unit * 10;
+    }
+
+    document.write("<p>ค่าน้ำรวม = " + bill.toFixed(2) + " บาท (ไม่รวมภาษี/ค่าบริการ)</p>");
+}
+
+calculateWaterBill();
+</script>

@@ -1,0 +1,103 @@
+<h3>ระบบบันทึกการทำงานพนักงาน</h3>
+
+<input type="text" id="name" placeholder="ชื่อพนักงาน">
+<input type="number" id="hour" placeholder="ชั่วโมงทำงาน">
+<input type="number" id="rate" placeholder="ค่าแรงต่อชั่วโมง">
+<button onclick="addWork()">บันทึก</button>
+
+<div id="output"></div>
+
+<script>
+// ===============================
+// ตัวแปรเก็บข้อมูลทั้งหมด
+// ===============================
+let employees = [];
+let currentHour = 0;
+let currentRate = 0;
+let wageResult = 0;
+
+// ===============================
+// เพิ่มข้อมูลพนักงาน
+// ===============================
+function addWork() {
+
+    let name = document.getElementById("name").value;
+    currentHour = Number(document.getElementById("hour").value);
+    currentRate = Number(document.getElementById("rate").value);
+
+    // คำนวณค่าแรง
+    calculateWage();
+
+    // เก็บข้อมูลลง array
+    employees.push({
+        name: name,
+        hour: currentHour,
+        rate: currentRate,
+        wage: wageResult
+    });
+
+    showResult();
+}
+
+// ===============================
+// คำนวณค่าแรง (ไม่รับ parameter)
+// ===============================
+function calculateWage() {
+
+    if (currentHour <= 8) {
+        wageResult = currentHour * currentRate;
+    } else {
+        let normal = 8 * currentRate;
+        let ot = (currentHour - 8) * currentRate * 1.5;
+        wageResult = normal + ot;
+    }
+}
+
+// ===============================
+// แสดงผล + หาเงินสูงสุด (ตาราง)
+// ===============================
+function showResult() {
+
+    let html = "<table border='1'>";
+    html += `
+        <tr>
+            <th>ชื่อพนักงาน</th>
+            <th>ชั่วโมงทำงาน</th>
+            <th>ค่าแรงต่อชั่วโมง</th>
+            <th>ค่าแรงรวม</th>
+        </tr>
+    `;
+
+    let maxWage = 0;
+    let maxName = "";
+
+    for (let i = 0; i < employees.length; i++) {
+
+        html += `
+            <tr>
+                <td>${employees[i].name}</td>
+                <td>${employees[i].hour}</td>
+                <td>${employees[i].rate}</td>
+                <td>${employees[i].wage}</td>
+            </tr>
+        `;
+
+        if (employees[i].wage > maxWage) {
+            maxWage = employees[i].wage;
+            maxName = employees[i].name;
+        }
+    }
+
+    html += `
+        <tr>
+            <td colspan="4">
+                <b>ได้เงินมากที่สุด: ${maxName} (${maxWage})</b>
+            </td>
+        </tr>
+    `;
+
+    html += "</table>";
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>

@@ -1,0 +1,22 @@
+<script>
+let nums = [
+    [2, 5, 8],
+    [3, 6, 7],
+    [10, 11, 4],
+    [2,2,2]
+];
+
+let evenNumber = 0;
+
+for (let row = 0; row < nums.length; row++) {
+    document.write("แถวที่ " + (row + 1) + " : " + nums[row] + "<br>");
+
+    for (let j = 0; j < nums[row].length; j++) {
+        if (nums[row][j] % 2 === 0) {
+            evenNumber++;
+        }
+    }
+}
+
+document.write("<br>เลขคู่ทั้งหมด : " + evenNumber);
+</script>

@@ -1,0 +1,39 @@
+<script>
+    let students = [
+        ["สมชาย", 30, 40],
+        ["มานี", 30, 20],
+        ["ปิติ", 35, 30],
+        ["ชูใจ", 20, 25],
+        ["วิภา", 40, 45]
+    ];
+    let max = students[0][1] + students[0][2];
+    let min = max;
+    let topName = students[0][0];
+    let lastName = students[0][0];
+    for (let i = 0; i < students.length; i++) {
+        let result = "";  
+        let name = students[i][0];
+        let mid = students[i][1];
+        let fin = students[i][2];
+        let total = mid + fin;
+
+        if (total >= 60) {
+            result = "ผ่าน";
+        }
+        else{
+            result = "ไม่ผ่าน";
+        }
+        if (total > max) {
+                max = total;
+                topName = name;
+        }
+        if (total < min) {
+                min = total;
+                lastName = name;
+        }
+        document.write(`ชื่อ: ${name} : ${total}  ${result}<br>`);
+        
+    }
+    document.write(`ชื่อ ${topName} : คนที่ได้คะแนนมากที่สุด ${max} <br>`);
+    document.write(`ชื่อ ${lastName} : คนที่ได้คะแนนน้อยที่สุด ${min} <br>`);
+</script>

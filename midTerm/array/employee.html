@@ -1,0 +1,26 @@
+<script>
+    let employee = [
+        ["สมชาย",45000],
+        ["วิภา",72000],
+        ["มานะ",58000],
+        ["จินดา",85000],
+        ["เกษม",69000]
+    ];
+    let maxSales = employee[0][1];  //45000
+    let currenSale = employee[0][0]; //สมชาย
+
+    for (let i = 0; i < employee.length; i++) {
+        let name = employee[i][0]; 
+        let sales = employee[i][1];
+
+        document.write(name + " : " + sales + "บาท<br>");
+
+        if (sales > maxSales) {
+            maxSales = sales;
+            currenSale = name;
+        }
+    }
+
+    document.write("<br><b>พนักงานขายดีเด่น: " + currenSale + "</b><br>");
+    document.write("<b>ยอดขายสูงสุด: " + maxSales + " บาท</b>");
+</script>

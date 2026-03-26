@@ -1,0 +1,97 @@
+<h2>ระบบจัดการผลตรวจสุขภาพพนักงาน</h2>
+<h3>ค้นหาผลการตรวจ</h3>
+
+ระบุสถานะที่ต้องการค้นหา:
+<input type="text" id="status" placeholder="พิมพ์คำว่าผิดปกติ">
+<button onclick="search()">ค้นหา</button>
+<button onclick="showAll()">ค้นหาทั้งหมด</button>
+
+<div id="displayArea"></div>
+
+<script>
+let staffHealth = [
+    {
+        name: "วิชัย",
+        checks: [
+            { test: "sugar", result: "ปกติ" },
+            { test: "pressure", result: "ผิดปกติ" },
+            { test: "liver", result: "ปกติ" },
+            { test: "heart", result: "ผิดปกติ" }
+        ]
+    },
+    {
+        name: "มานี",
+        checks: [
+            { test: "sugar", result: "ปกติ" },
+            { test: "pressure", result: "ปกติ" }
+        ]
+    },
+    {
+        name: "สมศักดิ์",
+        checks: [
+            { test: "sugar", result: "ผิดปกติ" },
+            { test: "pressure", result: "ผิดปกติ" },
+            { test: "heart", result: "ผิดปกติ" }
+        ]
+    }
+];
+
+// ================= แสดงทั้งหมด =================
+function showAll() {
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อพนักงาน</th><th>รายการตรวจและผลลัพธ์</th></tr>";
+
+    for (let i = 0; i < staffHealth.length; i++) {
+        html += "<tr>";
+        html += "<td>" + staffHealth[i].name + "</td>";
+        html += "<td>";
+
+        for (let j = 0; j < staffHealth[i].checks.length; j++) {
+            html += staffHealth[i].checks[j].test + " : "
+                  + staffHealth[i].checks[j].result + "<br>";
+        }
+
+        html += "</td>";
+        html += "</tr>";
+    }
+
+    html += "</table>";
+    document.getElementById("displayArea").innerHTML = html;
+}
+
+// ================= ค้นหาตามสถานะ =================
+function search() {
+    let keyword = document.getElementById("status").value;
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อพนักงาน</th><th>รายการตรวจและผลลัพธ์</th></tr>";
+
+    for (let i = 0; i < staffHealth.length; i++) {
+
+        for (let j = 0; j < staffHealth[i].checks.length; j++) {
+            let result = staffHealth[i].checks[j].result;
+            if (result === keyword) {
+                html += "<tr>";
+                    html += "<td>" + staffHealth[i].name + "</td>";
+                    html += "<td>";
+                
+
+                for (let k = 0; k < staffHealth[i].checks.length; k++) {
+                    
+                    html += staffHealth[i].checks[k].test + " : "
+                          + staffHealth[i].checks[k].result + "<br>";
+                }
+
+                html += "</td></tr>";
+                break; // เจอแล้ว ไม่ต้องเช็ก test อื่นของคนนี้
+            }
+        }
+    }
+
+    html += "</table>";
+    document.getElementById("displayArea").innerHTML = html;
+}
+
+
+// แสดงข้อมูลตอนเริ่ม
+showAll();
+</script>

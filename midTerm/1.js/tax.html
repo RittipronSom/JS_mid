@@ -1,0 +1,83 @@
+<h3>บันทึกรายรับ-รายจ่าย</h3>
+
+<input type="text" id="desc" placeholder="รายการ เช่น ค่าอาหาร">
+<input type="number" id="amount" placeholder="จำนวนเงิน">
+
+<select id="type">
+    <option value="10">10%</option>
+    <option value="5">5%</option>
+    <option value="0">0%</option>
+</select>
+
+<button onclick="addTransaction()">บันทึกรายการ</button>
+
+<div id="summaryArea"></div>
+
+<script>
+
+let transactions = [];
+
+function addTransaction(){
+
+    let desc = document.getElementById("desc").value;
+    let amt = Number(document.getElementById("amount").value);
+    let typ = document.getElementById("type").value;
+
+    let newItem = {
+        description: desc,
+        amount: amt,
+        type: typ
+    };
+
+    transactions.push(newItem);
+
+    renderSummary();
+}
+
+function renderSummary(){
+
+    let table = `
+    <table border="1">
+    <tr>
+        <th>ลำดับ</th>
+        <th>รายการ</th>
+        <th>ประเภท</th>
+        <th>จำนวนเงิน</th>
+        <th>ภาษี</th>
+        <th>เงินสุทธิ</th>
+    </tr>`;
+
+    for(let i = 0; i < transactions.length; i++){
+
+        let tax = 0;
+        
+
+        if(transactions[i].type === "10"){
+            tax = transactions[i].amount * 10 / 100;
+        }
+        else if(transactions[i].type === "5"){
+            tax = transactions[i].amount * 5 / 100;
+        }
+        else{
+            tax = 0;
+        }
+
+        let net = transactions[i].amount + tax;
+
+        table += `
+        <tr>
+            <td>${i+1}</td>
+            <td>${transactions[i].description}</td>
+            <td>${transactions[i].type}%</td>
+            <td>${transactions[i].amount}</td>
+            <td>${tax}</td>
+            <td>${net}</td>
+        </tr>`;
+    }
+
+    table += `</table>`;
+
+    document.getElementById("summaryArea").innerHTML = table;
+}
+
+</script>

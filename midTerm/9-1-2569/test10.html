@@ -1,0 +1,33 @@
+<script>
+let shops = [
+    ["Shop A", 12000, 15000, 18000],
+    ["Shop B", 8000, 9000, 10000],
+    ["Shop C", 20000, 22000, 21000],
+    ["Shop D", 15000, 14000, 16000]
+];
+
+let max = shops[0][1] + shops[0][2] + shops[0][3];
+let min = max;
+let best = shops[0][0];
+let worst = shops[0][0];
+
+for (let i = 0; i < shops.length; i++) {
+    let name = shops[i][0];
+    let sum = shops[i][1] + shops[i][2] + shops[i][3];
+
+    document.write(`${name} : ${shops[i][1]} ${shops[i][2]} ${shops[i][3]} | รวม = ${sum}<br>`);
+
+    if (sum > max) {
+        max = sum;
+        best = name;
+    }
+
+    if (sum < min) {
+        min = sum;
+        worst = name;
+    }
+}
+
+document.write(`<br>ร้านขายดีที่สุด: ${best} (${max})`);
+document.write(`<br>ร้านขายแย่ที่สุด: ${worst} (${min})`);
+</script>

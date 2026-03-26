@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="show()">แสดงรายชื่อ</button>
+    <div id="display1"></div>
+
+    <script>
+        function show() {
+            let student = [
+            {id: "001", name:"Fluke" ,score:85},
+            {id: "002", name:"Fluke1" ,score:45},
+            {id: "003", name:"Fluke2" ,score:65}
+        ]
+
+        let table = "<table border = '1'><tr><th>ID</th><th>name</th><th>score</th>"
+            for (let i = 0; i < student.length; i++) {
+                table += "<tr><td>"+ student[i].id + "</td><td>"+student[i].name+"</td><td>"+student[i].score+"</td></tr>"
+                
+            }
+            table += "</table>"
+            document.getElementById("display1").innerHTML = table
+        }
+        
+    </script>
+    
+</body>
+</html>

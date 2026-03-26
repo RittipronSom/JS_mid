@@ -1,0 +1,53 @@
+<input type="text" id="n" placeholder="ชื่อ">
+<input type="text" id="p" placeholder="คะแนนเก็บ">
+<input type="text" id="t" placeholder="คะแนนสอบ">
+<button onclick="add()">คำนวนคะแนนรวม</button>
+<div id="output"></div>
+
+<script>
+    
+    let data = [];
+
+    function add() {
+        let name = document.getElementById("n").value;
+        let point = document.getElementById("p").value;
+        let test = document.getElementById("t").value;
+
+        let item = {
+            Name : name,
+            Point : parseFloat(point),
+            Test : parseFloat(test)
+        };
+        data.push(item)
+
+        showData();
+    }
+    function showData() {
+       
+            let html = "";
+        for (let i = 0; i < data.length; i++) {
+            let totalScore = data[i].Point + data[i].Test;
+            let result = "";
+            if (totalScore > 100) {
+                result = "กรอกผิด";
+            }else if(totalScore >= 80) {
+                result = "A";
+            }else if (totalScore >= 70) {
+                result = "B";
+            }else if (totalScore >= 60) {
+                result = "C";
+            }else if (totalScore >= 50) {
+                result = "D";
+            }else{
+                result = "F"
+            }
+                
+            html += `
+                ชื่อ: ${data[i].Name} <br>
+                คะแนนรวม: ${totalScore} <br>
+                เกรด: ${result} <br><br>
+            `;
+        }
+            document.getElementById("output").innerHTML = html;
+    }
+</script>

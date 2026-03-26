@@ -1,0 +1,65 @@
+<input type="text" id="testPass" placeholder="พิมคนที่สอบผ่าน">
+<button onclick="search()">ค้นหา</button>
+<div id="output"></div>
+
+<script>
+    let students = [
+        ["ก้อง", 30, 40],
+        ["มุก", 20, 25],
+        ["บอย", 50, 40],
+        ["แป้ง", 45, 50],
+        ["นัท", 60, 35]
+    ];
+    let html = "<table border='1'>";
+        html += "<tr><th>ชื่อ</th><th>คะแนนกลางภาค</th><th>คะแนนปลายภาค</th><th>รวม</th><th>สถานะ</th></tr>"
+        for (let i = 0; i < students.length; i++) {
+            let pass = "";
+            let total = students[i][1]+students[i][2];
+            html += "<tr>";
+            html += "<td>"+ students[i][0] +"</td>";
+            html += "<td>"+ students[i][1] +"</td>";
+            html += "<td>"+ students[i][2]+"</td>";
+            html += "<td>"+ total+"</td>";
+
+            if (total >= 50) {
+                pass = "ผ่าน";
+            }else{
+                pass = "ตก"
+            }
+            html += "<td>"+ pass+"</td>";             
+            html += "</tr>";
+        }
+        
+    html += "</table>"
+    document.getElementById("output").innerHTML = html;
+function search() {
+    let keyword = document.getElementById("testPass").value; //<input type="text" id="testPass" placeholder="พิมคนที่สอบผ่าน">
+
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อ</th><th>คะแนนกลางภาค</th><th>คะแนนปลายภาค</th><th>รวม</th><th>สถานะ</th></tr>";
+
+    for (let i = 0; i < students.length; i++) {
+        let total = students[i][1] + students[i][2];
+        if (total >= 50) {
+                pass = "ผ่าน";
+            }else{
+                pass = "ตก"
+            }
+
+        if (pass === keyword) {
+            html += "<tr>";
+            html += "<td>" + students[i][0] + "</td>";
+            html += "<td>" + students[i][1] + "</td>";
+            html += "<td>" + students[i][2] + "</td>";
+            html += "<td>" + total + "</td>";
+            html += "<td>" + pass + "</td>";
+            html += "</tr>";
+        }
+    }
+
+    html += "</table>";
+    document.getElementById("output").innerHTML = html;
+}
+
+    
+</script>

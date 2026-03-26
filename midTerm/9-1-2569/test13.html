@@ -1,0 +1,41 @@
+<script>
+let products = [
+    ["รองเท้า", 120, 50],
+    ["เสื้อ", 200, 180],
+    ["กางเกง", 150, 20],
+    ["หมวก", 80, 80],
+    ["ถุงเท้า", 300, 10]
+];
+
+let max = products[0][1] - products[0][2];
+let min = max;
+let maxProduct = products[0][0];
+let minProduct = products[0][0];
+
+for (let i = 0; i < products.length; i++) {
+    let name = products[i][0];
+    let inProduct = products[i][1];
+    let outProduct = products[i][2];
+    let remain = inProduct - outProduct;
+
+    let msg = (remain <= 30) ? "ต้องสั่งเพิ่ม" : "ไม่ต้องสั่ง";
+
+    if (remain > max) {
+        max = remain;
+        maxProduct = name;
+    }
+
+    if (remain < min) {
+        min = remain;
+        minProduct = name;
+     
+    }
+
+    document.write(
+        `${name} : รับเข้า ${inProduct} ขายออก ${outProduct} คงเหลือ ${remain} | ${msg}<br>`
+    );
+}
+
+document.write(`<br>เหลือมากที่สุด: ${maxProduct} (${max})`);
+document.write(`<br>เหลือน้อยที่สุด: ${minProduct} (${min})`);
+</script>

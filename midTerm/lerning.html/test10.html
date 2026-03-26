@@ -1,0 +1,90 @@
+<h3>ระบบบันทึกคำสั่งซื้อ</h3>
+
+<input id="customer" placeholder="ลูกค้า">
+<input id="product" placeholder="สินค้า">
+<input id="price" type="number" placeholder="ราคา">
+<input id="qty" type="number" placeholder="จำนวน">
+<button onclick="add()">เพิ่ม</button>
+
+<div id="output"></div>
+
+<script>
+let orders = [];
+
+function add() {
+
+    let customer = document.getElementById("customer").value;
+    let product  = document.getElementById("product").value;
+    let price    = Number(document.getElementById("price").value);
+    let qty      = Number(document.getElementById("qty").value);
+
+    let item = {
+        product: product,
+        price: price,
+        qty: qty
+    };
+
+    let hasCustomer = false;
+
+    for (let i = 0; i < orders.length; i++) {
+        if (orders[i].customer === customer) {
+            orders[i].items.push(item);
+            hasCustomer = true;
+        }
+    }
+
+    if (hasCustomer === false) {
+        orders.push({
+            customer: customer,
+            items: [item]
+        });
+    }
+
+    show();
+}
+
+function show() {
+    let html = "<table border='1'>";
+    html += `
+        <tr>
+            <th>ลูกค้า</th>
+            <th>สินค้า</th>
+            <th>ราคา</th>
+            <th>จำนวน</th>
+            <th>รวม</th>
+        </tr>
+    `;
+
+    let grandTotal = 0;
+
+    for (let i = 0; i < orders.length; i++) {
+        for (let j = 0; j < orders[i].items.length; j++) {
+
+            let it = orders[i].items[j];
+            let total = it.price * it.qty;
+            grandTotal += total;
+
+            html += `
+                <tr>
+                    <td>${orders[i].customer}</td>
+                    <td>${it.product}</td>
+                    <td>${it.price}</td>
+                    <td>${it.qty}</td>
+                    <td>${total}</td>
+                </tr>
+            `;
+        }
+    }
+
+    html += `
+        <tr>
+            <td colspan="4"><b>ยอดรวมทั้งหมด</b></td>
+            <td><b>${grandTotal}</b></td>
+        </tr>
+    `;
+
+    html += "</table>";
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>

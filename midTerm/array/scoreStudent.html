@@ -1,0 +1,26 @@
+<script>
+let students = [
+  ["สมชาย", 5, 30],
+  ["มานี", 15, 20],
+  ["ปิติ", 28, 45],
+  ["ชูใจ", 20, 15]
+];
+
+document.write("<h2>สรุปผลสอบ</h2>");
+
+for (let i = 0; i < students.length; i++) {
+  let result = "";  
+  let name = students[i][0];
+  let mid = students[i][1];
+  let fin = students[i][2];
+  let total = mid + fin;
+
+  if (total >= 50) {
+    result = "ผ่าน";
+  }else{
+    result = "ไม่ผ่าน";
+  }
+
+  document.write(`ชื่อ: ${name} | คะแนนรวม: ${total} | ผล: ${result}<br>`);
+}
+</script>

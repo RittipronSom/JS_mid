@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini DB in JS (localStorage)</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; }
+    input { margin: 4px; }
+    table { border-collapse: collapse; margin-top: 12px; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    button { margin: 4px; }
+  </style>
+</head>
+<body>
+
+  <h2>Mini Database: users</h2>
+
+  <input id="name" placeholder="ชื่อ" />
+  <input id="age" type="number" placeholder="อายุ" />
+  <button onclick="addUser()">เพิ่ม</button>
+  <button onclick="clearDB()">ล้าง DB</button>
+
+  <div id="output"></div>
+
+<script>
+  // ====== DB LAYER ======
+  const DB_KEY = "users_table";
+
+  function loadUsers() {
+    return JSON.parse(localStorage.getItem(DB_KEY)) || [];
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem(DB_KEY, JSON.stringify(users));
+  }
+
+  function genId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  // ====== CRUD ======
+  function createUser(name, age) {
+    const users = loadUsers();
+    users.push({ id: genId(), name, age: Number(age) });
+    saveUsers(users);
+  }
+
+  function updateUser(id, newName, newAge) {
+    const users = loadUsers();
+    for (let i = 0; i < users.length; i++) {
+      if (users[i].id === id) {
+        users[i].name = newName;
+        users[i].age = Number(newAge);
+        break;
+      }
+    }
+    saveUsers(users);
+  }
+
+  function deleteUser(id) {
+    const users = loadUsers();
+    const filtered = users.filter(u => u.id !== id);
+    saveUsers(filtered);
+  }
+
+  // ====== UI ======
+  function render() {
+    const users = loadUsers();
+    let html = `<table>
+      <tr><th>ID</th><th>ชื่อ</th><th>อายุ</th><th>จัดการ</th></tr>`;
+
+    for (let u of users) {
+      html += `<tr>
+        <td>${u.id}</td>
+        <td>${u.name}</td>
+        <td>${u.age}</td>
+        <td>
+          <button onclick="editUser('${u.id}')">แก้</button>
+          <button onclick="removeUser('${u.id}')">ลบ</button>
+        </td>
+      </tr>`;
+    }
+    html += `</table>`;
+
+    document.getElementById("output").innerHTML = users.length ? html : "ยังไม่มีข้อมูล";
+  }
+
+  function addUser() {
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value;
+
+    if (!name || age === "") return alert("กรอกชื่อและอายุ");
+    createUser(name, age);
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    render();
+  }
+
+  function editUser(id) {
+    const users = loadUsers();
+    const u = users.find(x => x.id === id);
+    if (!u) return;
+
+    const newName = prompt("แก้ชื่อ:", u.name);
+    if (newName === null) return;
+
+    const newAge = prompt("แก้อายุ:", u.age);
+    if (newAge === null) return;
+
+    if (newName.trim() === "" || newAge.trim() === "") return alert("ห้ามว่าง");
+    updateUser(id, newName.trim(), newAge);
+    render();
+  }
+
+  function removeUser(id) {
+    if (!confirm("ลบจริงไหม?")) return;
+    deleteUser(id);
+    render();
+  }
+
+  function clearDB() {
+    if (!confirm("ล้าง DB ทั้งหมดจริงไหม?")) return;
+    localStorage.removeItem(DB_KEY);
+    render();
+  }
+
+  // โหลดตอนเปิดหน้า
+  render();
+</script>
+
+</body>
+</html>

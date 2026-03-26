@@ -1,0 +1,57 @@
+<script>
+
+function calculatorMenu() {
+    
+    let oparrator;          // เก็บเมนูที่เลือก
+    let output = "";
+    let number1
+    let number2
+    let result
+    do {
+        oparrator = prompt("เลือกการคำนวณ (+,-,*,/) หรือ X เพื่อออก").toUpperCase();
+        
+        switch (oparrator) {
+            
+            case "+":
+                number1 = parseInt(prompt("กรอกตัวเลขที่ 1 : "));
+                number2 = parseInt(prompt("กรอกตัวเลขที่ 2 : "));
+                result = number1 + number2;
+                output = output + `<p>${number1} + ${number2} = ${result}</p>`;
+                break;
+
+            case "-":
+                number1 = parseInt(prompt("กรอกตัวเลขที่ 1 : "));
+                number2 = parseInt(prompt("กรอกตัวเลขที่ 2 : "));
+                result = number1 - number2;
+                output = output + `<p>${number1} - ${number2} = ${result}</p>`;
+                break;
+            
+            case "*":
+                number1 = parseInt(prompt("กรอกตัวเลขที่ 1 : "));
+                number2 = parseInt(prompt("กรอกตัวเลขที่ 2 : "));
+                result = number1 * number2;
+                output = output + `<p>${number1} * ${number2} = ${result}</p>`;
+            break;
+
+            case "/":
+                number1 = parseInt(prompt("กรอกตัวเลขที่ 1 : "));
+                number2 = parseInt(prompt("กรอกตัวเลขที่ 2 : "));
+                result = number1 / number2;
+                output = output + `<p>${number1} / ${number2} = ${result}</p>`;
+            break;
+
+            case "X":
+                break;
+
+            default:
+                output = output + "<p>กรอก (+,-,*,/) เท่านั้น </p>";
+        }
+
+    } while (oparrator !== "X");
+    document.write("<h3>เมนูเครื่องคิดเลข(+,-,*,/)</h3>");
+    document.write(output);
+    document.write('<p style="color: blue;">ออกจากเครื่องคิดเลข</p>');
+}
+calculatorMenu();
+
+</script>

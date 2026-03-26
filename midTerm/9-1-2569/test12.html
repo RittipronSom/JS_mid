@@ -1,0 +1,31 @@
+<script>
+    let classroom = [
+        ["ก้อง", 55, 60],
+        ["มุก", 30, 25],
+        ["บอย", 80, 70],
+        ["แป้ง", 45, 50],
+        ["นัท", 90, 95]
+    ];
+    let max = classroom[0][1] + classroom[0][2];
+    let min = max;
+    let name = classroom[0][0];
+    for (let i = 0; i < classroom.length; i++) {
+        let msg = "";
+        let days = classroom[i][0];
+        let sum = classroom[i][1]+classroom[i][2];
+        
+        if (sum >= 100 ) {
+            msg = "B";
+        }else if(sum >= 80){
+            msg = "C";
+        }else{
+            msg = "ตก"
+        }
+        if (sum > max) {
+            max = sum;
+            name = days;
+        }
+        document.write(`${days}: ${classroom[i][1]},${classroom[i][2]} รวม : ${sum} เกรด : ${msg}<br>`);
+    }
+    document.write(`คนที่ได้มากที่สุด : ${name}:${max} `);
+</script>

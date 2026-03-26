@@ -1,0 +1,42 @@
+<script>
+function cToF(c) {
+    return (c * 9/5) + 32;
+}
+function fToC(f) {
+    return (f - 32) * 5 / 9;
+}
+function tempConverterMenu() {
+    
+    let choice;          // เก็บเมนูที่เลือก
+    let output = "";
+    
+    do {
+        choice = parseInt(prompt("(1: C->F, 2: F->C, 3: ออก)"));
+        
+        switch (choice) {
+            case 1:
+                let number1 = parseInt(prompt("กรอกตัวเลขแปลง C->F"));
+                let result = cToF(number1);// เรียกฟังก์ชันแปลง C -> F
+                output = output + `<p>${number1}°C = ${result.toFixed(2)}°F</p>`;
+                break;
+
+            case 2:
+                let number2 = parseInt(prompt("กรอกตัวเลขแปลง F->C"));
+                let result1 = fToC(number2);// เรียกฟังก์ชันแปลง C -> F
+                output = output + `<p>${number2}°F = ${result1.toFixed(2)}°C</p>`;
+                break;
+
+            case 3:
+                break;
+
+            default:
+                document.write("<p>กรอกตัวเลข 1-3 เท่านั้น </p>");
+        }
+
+    } while (choice !== 3);
+    document.write("<h3>แปลงอุณภูมิ C<->F </h3>");
+    document.write(output);
+    document.write('<p style="color: blue;">ออกจากโปรแกรมแปลงอุณภูมิ</p>');
+}
+tempConverterMenu();
+</script>

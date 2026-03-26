@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ตรวจสุขภาพ</title>
+</head>
+<body>
+
+<input type="text" id="key" placeholder="พิมพ์คำว่า : ผิดปกติ">
+<button onclick="search()">ค้นหา</button>
+<button onclick="searchAll()">แสดงทั้งหมด</button>
+
+<div id="output"></div>
+
+<script>
+let employeeHealth = [
+  { name:"วิชัย", sugar:"ปกติ", blood:"ผิดปกติ", liver:"ปกติ", heart:"ผิดปกติ" },
+  { name:"มานี", sugar:"ปกติ", blood:"ปกติ" },
+  { name:"สมศักดิ์", sugar:"ผิดปกติ", blood:"ผิดปกติ", pee:"ผิดปกติ" }
+];
+
+// แสดงทั้งหมด
+function searchAll() {
+  let html = "<table border='1'>";
+  html += "<tr><th>ชื่อพนักงาน</th><th>รายการตรวจและผลลัพธ์</th></tr>";
+
+  for (let i = 0; i < employeeHealth.length; i++) {
+    let e = employeeHealth[i];
+
+    html += "<tr><td>" + e.name + "</td><td>";
+    html += "น้ำตาล : " + e.sugar + "<br>";
+    html += "เลือด : " + e.blood + "<br>";
+    if (e.liver) html += "ตับ : " + e.liver + "<br>";
+    if (e.heart) html += "หัวใจ : " + e.heart + "<br>";
+    if (e.pee) html += "ปัสสาวะ : " + e.pee + "<br>";
+    html += "</td></tr>";
+  }
+
+  html += "</table>";
+  document.getElementById("output").innerHTML = html;
+}
+
+// ค้นหา
+function search() {
+  let key = document.getElementById("key").value;
+  let html = "<table border='1'>";
+  html += "<tr><th>ชื่อพนักงาน</th><th>รายการตรวจและผลลัพธ์</th></tr>";
+
+  for (let i = 0; i < employeeHealth.length; i++) {
+    let e = employeeHealth[i];
+
+    if (e.sugar == key || e.blood == key || e.liver == key || e.heart == key || e.pee == key) {
+      html += "<tr><td>" + e.name + "</td><td>";
+      html += "น้ำตาล : " + e.sugar + "<br>";
+      html += "เลือด : " + e.blood + "<br>";
+      if (e.liver) html += "ตับ : " + e.liver + "<br>";
+      if (e.heart) html += "หัวใจ : " + e.heart + "<br>";
+      if (e.pee) html += "ปัสสาวะ : " + e.pee + "<br>";
+      html += "</td></tr>";
+    }
+  }
+
+  html += "</table>";
+  document.getElementById("output").innerHTML = html;
+}
+
+// โหลดหน้าแรก
+searchAll();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h3>บันทึกรายรับ-รายจ่าย</h3>
+  <input type="text" id="desc" placeholder="รายการ">
+  <input type="number" id="amount" placeholder="จำนวนเงิน">
+  <select id="type">
+    <option value="tax10">tax 10%</option>
+    <option value="tax5">tax 5%</option>
+    <option value="tax0">tax 0%</option>
+  </select>
+  <button onclick="addItem()">บันทึก</button>
+
+  <div id="output"></div>
+
+  <script>
+    let data = [];
+
+    function addItem(){
+      let a = document.getElementById("desc").value;
+      let b = document.getElementById("amount").value;
+      let t = document.getElementById("type").value;
+        
+      let item = {
+        description: a,
+        amount: parseInt(b),
+        type: t,
+        date: new Date().toLocaleDateString()
+      };
+      data.push(item);
+      showData();
+    }
+
+    function showData() {
+      let totalBalance = 0;
+
+      let html = "<table border='1'>";
+      html += "<tr><th>อันดับ</th><th>รายการ</th><th>ประเภท</th><th>ภาษี</th><th>ราคา</th></tr>";
+
+      for (let i = 0; i < data.length; i++) {
+        let sign = data[i].type;
+        let tax = 0;
+
+        if (sign === "tax10") {
+          tax = data[i].amount * 10 / 100;
+        } else if (sign === "tax5") {
+          tax = data[i].amount * 5 / 100;
+        } else {
+          tax = 0;
+        }
+
+        html += "<tr>";
+        html += "<td>" + (i + 1) + "</td>";
+        html += "<td>" + data[i].description + "</td>";
+        html += "<td>" + data[i].type + "</td>";
+        html += "<td>" + tax + "</td>";
+        html += "<td>" + (data[i].amount + tax) + "</td>";
+        html += "</tr>";
+
+        totalBalance += (data[i].amount + tax);
+      }
+
+      html += "</table>";
+      html += "<h3>ยอดคงเหลือสุทธิ: " + totalBalance + " บาท</h3>";
+      document.getElementById("output").innerHTML = html;
+    }
+  </script>
+</body>
+</html>

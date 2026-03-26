@@ -1,0 +1,40 @@
+<script>
+document.write("<h1>ระบบคำนวณการจัดการธนบัตรและเหรียญ</h1>");
+
+function backcoin() {
+    let inputBank = parseInt(prompt("จำนวนเงินที่ต้องการจัด : "));
+    document.write(`<h2>จำนวนเงินที่ต้องการจัดการ : ${inputBank} บาท</h2>`);
+    document.write("<h3>รายละเอียดการจัด :</h3>");
+
+    let total = inputBank;
+
+    while (total > 0) {
+        if (total >= 100) {
+            let result100 = parseInt(total / 100);
+            total = total % 100;
+            document.write(`<p>ธนบัตร 100 บาท : จำนวน ${result100} ใบ</p>`);
+        }
+        else if (total >= 20) {
+            let result20 = parseInt(total / 20);
+            total = total % 20;
+            document.write(`<p>ธนบัตร 20 บาท : จำนวน ${result20} ใบ</p>`);
+        }
+        else if (total >= 10) {
+            let result10 = parseInt(total / 10);
+            total = total % 10;
+            document.write(`<p>เหรียญ 10 บาท : จำนวน ${result10} เหรียญ</p>`);
+        }
+        else if (total >= 5) {
+            let result5 = parseInt(total / 5);
+            total = total % 5;
+            document.write(`<p>เหรียญ 5 บาท : จำนวน ${result5} เหรียญ</p>`);
+        }
+        else {
+            document.write(`<p>เหรียญ 1 บาท : จำนวน ${total} เหรียญ</p>`);
+            total = 0;
+        }
+    }
+}
+
+backcoin();
+</script>

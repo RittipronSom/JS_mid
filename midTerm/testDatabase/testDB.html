@@ -1,0 +1,55 @@
+<input id="name" placeholder="ชื่อ">
+<button onclick="add()">เพิ่ม</button>
+<button onclick="clearDB()">ล้าง</button>
+
+<div id="output"></div>
+
+<script>
+/* ===== DB ===== */
+const KEY = "names_db";
+
+const load = () => JSON.parse(localStorage.getItem(KEY)) || [];
+const save = data => localStorage.setItem(KEY, JSON.stringify(data));
+
+/* ===== CRUD ===== */
+function add() {
+  let name = document.getElementById("name").value.trim();
+  if (!name) return alert("กรอกชื่อ");
+
+  let db = load();
+  db.push({ id: Date.now(), name: name });
+  save(db);
+
+  document.getElementById("name").value = "";
+  render();
+}
+
+function remove(id) {
+  let db = load().filter(p => p.id !== id);
+  save(db);
+  render();
+}
+
+function clearDB() {
+  localStorage.removeItem(KEY);
+  render();
+}
+
+/* ===== UI ===== */
+function render() {
+  let db = load();
+  let html = "<ul>";
+
+  for (let p of db) {
+    html += `<li>${p.name} 
+      <button onclick="remove(${p.id})">ลบ</button>
+    </li>`;
+  }
+
+  html += "</ul>";
+  document.getElementById("output").innerHTML =
+    db.length ? html : "ยังไม่มีข้อมูล";
+}
+
+render();
+</script>

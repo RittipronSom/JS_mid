@@ -1,0 +1,18 @@
+<script>
+    let num = [
+        [5,2],
+        [8,10],
+        [9,2]
+    ];
+
+    for (let i = 0; i < num.length; i++) {
+        let total = 0; // รีเซ็ตต่อแถว
+
+        for (let j = 0; j < num[i].length; j++) {
+            document.write(num[i][j] + "");
+            total += num[i][j];
+        }
+
+        document.write("= " + total + "<br>");
+    }
+</script>

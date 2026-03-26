@@ -1,0 +1,23 @@
+<script>
+    let sales = [
+        ["A", 12000],
+        ["B", 34000],
+        ["C", 28000],
+        ["D", 50000]
+    ];
+
+    let max = sales[0][1] ;
+    let currenSale = sales[0][0];
+    for (let i = 0; i < sales.length; i++) {
+        let name = sales[i][0];
+        let price = sales[i][1];
+        document.write(`ชื่อ : ${name} - ยอดขาย : ${price} <br>`);
+        if (price > max) {
+            max = price;
+            currenSale = name
+        }
+        
+    }
+    document.write(`ยอดขายที่สูงที่สุด : ${max} โดย ${currenSale}`);
+
+</script>

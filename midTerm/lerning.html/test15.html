@@ -1,0 +1,77 @@
+<h3>ระบบบันทึกการใช้เงินรายวัน</h3>
+
+<input type="text" id="desc" placeholder="รายการ">
+<input type="number" id="amount" placeholder="จำนวนเงิน">
+<select id="type">
+    <option value="income">รายรับ</option>
+    <option value="expense">รายจ่าย</option>
+</select>
+
+<button onclick="addItem()">บันทึก</button>
+
+<div id="output"></div>
+
+<script>
+// ===============================
+// เก็บข้อมูลทั้งหมด
+// ===============================
+let records = [];
+
+// ===============================
+// เพิ่มรายการ
+// ===============================
+function addItem() {
+
+    let desc = document.getElementById("desc").value;
+    let amount = Number(document.getElementById("amount").value);
+    let type = document.getElementById("type").value;
+
+    let item = {
+        desc: desc,
+        amount: amount,
+        type: type
+    };
+
+    records.push(item);
+    showData();
+}
+
+// ===============================
+// แสดงข้อมูล + คำนวณทั้งหมด
+// ===============================
+function showData() {
+
+    let html = "";
+    let balance = 0;
+    let incomeCount = 0;
+    let expenseCount = 0;
+
+    for (let i = 0; i < records.length; i++) {
+
+        html += `
+            รายการ: ${records[i].desc}<br>
+            จำนวนเงิน: ${records[i].amount}<br>
+            ประเภท: ${records[i].type}<br><br>
+        `;
+
+        if (records[i].type === "income") {
+            balance += records[i].amount;
+            incomeCount++;
+        } else {
+            balance -= records[i].amount;
+            expenseCount++;
+        }
+    }
+
+    html += `<hr>`;
+    html += `รายรับทั้งหมด: ${incomeCount} รายการ<br>`;
+    html += `รายจ่ายทั้งหมด: ${expenseCount} รายการ<br>`;
+    html += `ยอดคงเหลือสุทธิ: ${balance}<br>`;
+
+    if (balance < 0) {
+        html += `<b>เงินไม่พอใช้</b>`;
+    }
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>

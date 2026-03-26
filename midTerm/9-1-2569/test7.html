@@ -1,0 +1,25 @@
+<script>
+let data = [
+    [12, 5, 8],
+    [20, 3],
+    [7, 10, 4],
+    [6]
+];
+
+let totalSum = 0;
+
+for (let row = 0; row < data.length; row++) {
+    let rowSum = 0;
+
+    document.write("แถวที่ " + (row + 1) + " : " + data[row].join(" ") + " | ");
+
+    for (let j = 0; j < data[row].length; j++) {
+        rowSum += data[row][j];
+        totalSum += data[row][j];
+    }
+
+    document.write("รวม = " + rowSum + "<br>");
+}
+
+document.write("<br>ผลรวมทั้งหมด = " + totalSum);
+</script>

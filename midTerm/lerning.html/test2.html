@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="name" placeholder="ชื่อ">
+    <input type="text" id="math" placeholder="เกรดคณิต">
+    <input type="text" id="sci" placeholder="เกรดวิทย์">
+    <button id="addBtn">เพิ่มข้อมูล</button>
+    <table border="1">
+            <thead>
+                <tr>
+                    <th>
+                        ชื่อ
+                    </th>
+                    <th>
+                        เกรดคณิต
+                    </th>
+                    <th>
+                        เกรดวิทย์
+                    </th>
+                    
+                </tr>
+            </thead>
+            <tbody id="result">
+            </tbody>
+            </table>
+    <script>
+        let student = [];
+        document.getElementById("addBtn").onclick = () =>{
+            let n = document.getElementById("name").value
+            let m = document.getElementById("math").value
+            let s = document.getElementById("sci").value
+
+            let newStudent = {
+                name : n, 
+                math : m,
+                sci : s
+            }
+
+            student.push(newStudent);
+
+            let newRow = student[student.length - 1]
+
+            let show = "<tr><td>" + newRow.name + "</td><td>" + newRow.math +"</td><td>"+ newRow.sci+"</td></tr>"
+            document.getElementById("result").innerHTML += show
+            
+            document.getElementById("name").value = ""
+            document.getElementById("math").value = ""
+            document.getElementById("sci").value = ""
+               
+        }  
+    </script>
+</body>
+</html>

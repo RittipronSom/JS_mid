@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบกู้กับระเบิด</title>
+</head>
+
+<body>
+
+  แถว(Row): <input id="row" type="number" value="0">
+  คอลัมน์(Col): <input id="col" type="number" value="0">
+  <button onclick="defuse()">กู้ระเบิด</button>
+
+  <div id="out"></div>
+
+  <script>
+    let map = [
+      [0, 1, 0, 0, 9, 0, 0],
+      [9, 0, 0, 9, 0],
+      [0, 9, 0],
+      [9, 0, 0, 9, 9, 0],
+      [0, 1, 0, 9, 0]
+    ];
+
+    let success = 0, fail = 0;
+
+    function defuse() {
+      let r = Number(document.getElementById("row").value);
+      let c = Number(document.getElementById("col").value);
+
+      // เช็คขอบเขต
+      if (!map[r] || map[r][c] === undefined) {
+        alert("ตำแหน่งอยู่นอกแผนที่!");
+        return;
+      }
+
+      if (map[r][c] === 9) {
+        map[r][c] = 1;
+        success++;
+      } else if (map[r][c] === 0) {
+        map[r][c] = "x";
+        fail++;
+      }
+
+      render();
+    }
+
+    function render() {
+      let html = "แผนที่ปัจจุบัน:<br>";
+      let left = 0;
+      let total = 0;
+
+      for (let i = 0; i < map.length; i++) {
+        html += "แถวที่ " + i + " | ";
+        for (let j = 0; j < map[i].length; j++) {
+          html += map[i][j] + ", ";
+          if (map[i][j] === 9) {
+            left++;
+            total++;
+          }
+          if (map[i][j] === 1) total++;
+        }
+        html += "<br>";
+      }
+
+      html += "<br>";
+      html += "จำนวนกับระเบิดเริ่มต้นทั้งหมด: " + total + " ลูก<br>";
+      html += "กู้สำเร็จ (1): " + success + " ลูก<br>";
+      html += "กู้ผิดตำแหน่ง (x): " + fail + " ลูก<br>";
+      html += "จำนวนกับระเบิดคงเหลือ: " + left + " ลูก";
+
+      document.getElementById("out").innerHTML = html;
+    }
+
+    render();
+  </script>
+
+</body>
+
+</html>

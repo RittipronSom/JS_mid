@@ -1,0 +1,73 @@
+<h2>ระบบจัดการเกรดนักเรียน</h2>
+
+<input type="number" id="count" placeholder="ระบุจำนวนนักเรียน">
+<input type="text" id="name" placeholder="ชื่อ">
+<input type="number" id="score" placeholder="คะแนนเก็บ">
+<input type="number" id="test" placeholder="คะแนนสอบ">
+<button onclick="showAll()">คำนวณ</button>
+
+<div id="output"></div>
+
+<script>
+let dataStudent = [];
+
+function showAll() {
+
+    let count = parseInt(document.getElementById("count").value);
+    let name  = document.getElementById("name").value;
+    let score = parseInt(document.getElementById("score").value);
+    let test  = parseInt(document.getElementById("test").value);
+
+    let total = score + test;
+
+    let grade = "F";
+    if (total >= 80) grade = "A";
+    else if (total >= 70) grade = "B";
+    else if (total >= 60) grade = "C";
+    else if (total >= 50) grade = "D";
+
+    dataStudent.push({
+        Name: name,
+        Score: score,
+        Test: test,
+        Total: total,
+        Grade: grade
+    });
+
+    // ===== แสดงผล =====
+    let sumTotal = 0;
+    let passCount = 0;
+
+    let html = "<table border='1'>";
+    html += "<tr><th>ชื่อ</th><th>คะแนนเก็บ</th><th>คะแนนสอบ</th><th>รวม</th><th>เกรด</th></tr>";
+
+    for (let i = 0; i < dataStudent.length; i++) {
+        let s = dataStudent[i];
+        sumTotal += s.Total;
+        if (s.Total >= 50){ 
+        passCount++;
+    }
+        html += `<tr>
+            <td>${s.Name}</td>
+            <td>${s.Score}</td>
+            <td>${s.Test}</td>
+            <td>${s.Total}</td>
+            <td>${s.Grade}</td>
+        </tr>`;
+    }
+
+    html += "</table>";
+
+    let avg = sumTotal / dataStudent.length;
+
+    html += `<p>คะแนนเฉลี่ยของห้อง : ${avg.toFixed(2)}</p>`;
+    html += `<p>จำนวนนักเรียนที่สอบผ่าน (D ขึ้นไป) : ${passCount} จาก ${dataStudent.length}</p>`;
+
+    document.getElementById("output").innerHTML = html;
+
+    // ล้างช่อง
+    document.getElementById("name").value = "";
+    document.getElementById("score").value = "";
+    document.getElementById("test").value = "";
+}
+</script>

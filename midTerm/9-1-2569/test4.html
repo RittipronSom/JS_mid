@@ -1,0 +1,23 @@
+<script>
+    let exams = [
+        ["สมชาย", 30, 40],
+        ["มานี", 25, 20],
+        ["ปิติ", 35, 30]
+    ];
+
+    for (let i = 0; i < exams.length; i++) {
+    let name = exams[i][0];
+    let score1 = exams[i][1];
+    let score2 = exams[i][2];
+    let total = score1 + score2;
+    let msg = "";  
+    
+    if (total >= 60) {
+        msg = "ผ่าน";
+    
+    }else{
+        msg = "ไม่ผ่าน"
+    }
+    document.write(`${name}: ${score1} + ${score2} = ${msg}<br>`);
+}
+</script>

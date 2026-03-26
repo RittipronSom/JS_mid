@@ -1,0 +1,42 @@
+<h3>ระบบกับระเบิด 💣</h3>
+
+<input type="text" id="inputBomb" placeholder="เช่น 10,x,10,20,x,5">
+<button onclick="checkBomb()">คำนวณ</button>
+
+<div id="output"></div>
+
+<script>
+function checkBomb() {
+  let input = document.getElementById("inputBomb").value;
+  let bomb = input.split(",");
+
+  let sum = 0;
+  let html = "";
+
+  for (let i = 0; i < bomb.length; i++) {
+
+    // ลบช่องว่าง
+    bomb[i] = bomb[i].trim();
+
+    if (bomb[i] === "x") {
+      html += "ตำแหน่ง " + i + " = ระเบิด 💣<br>";
+      continue;
+    }
+
+    if (bomb[i - 1] === "x" || bomb[i + 1] === "x") {
+      html += "ตำแหน่ง " + i + " = " + bomb[i] + " (โดนระเบิด) ❌<br>";
+      continue;
+    }
+
+    let value = Number(bomb[i]);
+
+    html += "ตำแหน่ง " + i + " = " + value + " (ปลอดภัย) ✅<br>";
+    sum += value;
+  }
+
+  html += "<hr>";
+  html += "<b>ผลรวมตัวเลขที่ปลอดภัย = " + sum + "</b>";
+
+  document.getElementById("output").innerHTML = html;
+}
+</script>
